@@ -1,0 +1,46 @@
+{
+  "verification_date": "2026-12-01",
+  "environment": {
+    "python": "3.13.2",
+    "platform": "macOS-14.0-arm64-arm-64bit-Mach-O",
+    "installation": "fresh venv from requirements-lock.txt on the same macOS host; pip used downloaded/cached wheels"
+  },
+  "commands": [
+    "python -m venv <temporary-environment>",
+    "<temporary-environment>/bin/python -m pip install -r requirements-lock.txt",
+    "<temporary-environment>/bin/python -m pip check",
+    "<temporary-environment>/bin/python -m unittest discover -s tests -v"
+  ],
+  "installation_passed": true,
+  "pip_check_passed": true,
+  "tests_run": 36,
+  "tests_failed": 0,
+  "tests_errors": 0,
+  "github_actions": {
+    "configured": true,
+    "run_verified": false,
+    "reason": "Workflow is local; no push or remote execution performed."
+  },
+  "source_sha256": {
+    ".github/workflows/tests.yml": "9ecbf24411d0c6dab6fe96fa20293a84ce30197a80d2248e15b792b45deb70de",
+    "audit_data.py": "049c68a566f5b8d6b5d9b69cfb9f22080df8291883d54909bf3cc1fca1f429de",
+    "benchmark_pipeline.py": "63c47b3ff0fc0785fd23335f16d71d2342d940febbccf8a9bcbe7cf7f95a033e",
+    "benchmark_scaling.py": "8d8453d31fa35d60009186e25cf30ff6d6dd66138a71a3213df17d41312d03ca",
+    "download_dataset.py": "5d0303334ce87bfc07c96c320bd8e9d2fde851ec7379b7f256efe387389ffcae",
+    "prepare_data.py": "389be136e198c9d739d086266642687912433d2a51ab60d2fab3ae671e4911d3",
+    "recommendation_models.py": "538cb690acffeb384c3269aae4466742d8afb003a6f7a89de99f9f0803f6ddbc",
+    "requirements-lock.txt": "2fcb1e29b45d430da13f06177f38808ee746b6cb0befd397a2437f67c93ece91",
+    "retailrocket_tools/__init__.py": "7d172a0bb73ef816545734b5c9f3a6d474e00d3b280f2e831ff7c8a3204a4008",
+    "retailrocket_tools/contracts.py": "ce17ea889d1452ed615feaadf9179b05af2d4c330b66e8373fc362383b2b4c6f",
+    "retailrocket_tools/io.py": "8c8bbf995fadd7bc21bb65adfb2addd2a3c66d4a25ba2e1125b91e6106da4ad9",
+    "retailrocket_tools/profiling.py": "167a2abe99e1f66eb8b80aa5dba75d070649c66875964f7cc218059f5b6f1855",
+    "retailrocket_tools/validation.py": "20ea8f292c75144468b9df20f48177736f61b49773bd0d45bbbba44ee5d9b38f",
+    "tests/test_benchmark_pipeline.py": "67679a380f414a4d1656de0fb71b47af74cb49dd7b7cf86cd8d05affe278ac6d",
+    "tests/test_benchmark_scaling.py": "7285c664eea9c42d801f1210a5bbc69d8c4ec84d3b05604be41fa6e898977233",
+    "tests/test_data_quality.py": "ea8d1a66a317a8f101a995dc711adf8a0e9efa423c3ba3683062cb36559146d3",
+    "tests/test_pipeline.py": "3cb1093379ff7c329b78cf2837bf5153a855666bcf828a9fb090f4ced03ad975",
+    "tests/test_prepare_data.py": "f6c07a20a50cd06b80e4f08dddae50724fcb638b8571a4a8c0840edf3a91dd91",
+    "tests/test_recommendation_models.py": "63a0db513130624d408f7610ae58a3de707377ea23c7972b4a1070c1b81f61ff"
+  },
+  "test_log_sha256": "1428b23dcd2faff059b0d1387d952a8265328e89dd7e02a5e3d3072c825f9232"
+}

@@ -101,6 +101,9 @@ class PipelineTests(unittest.TestCase):
             model_dir = self.outputs / name
             raw = np.load(model_dir / "raw_recommendations.npy")
             filtered = np.load(model_dir / "filtered_recommendations.npy")
+            user_indices = np.load(model_dir / "user_indices.npy")
+            np.testing.assert_array_equal(user_indices, [0, 1])
+            np.testing.assert_array_equal(np.load(self.processed / "user_ids.npy")[user_indices], [1, 2])
             self.assertEqual(raw.shape, (2, 6))
             self.assertEqual(filtered.shape, (2, 6))
             for row in raw:
@@ -115,12 +118,25 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(metrics["known_unavailable_filtered"]["unavailable_recommendation_rate"], 0.0)
             self.assertEqual(metrics["known_unavailable_filtered"]["recall@6"], 0.0)
             self.assertEqual(metrics["known_unavailable_filtered"]["recommendation_slots_filled"], 6)
+            self.assertEqual(metrics["raw"]["recommendation_slots_filled"], 8)
+            self.assertEqual(metrics["raw"]["catalog_coverage"], 4 / 5)
+            self.assertEqual(metrics["known_unavailable_filtered"]["catalog_coverage"], 3 / 5)
+            self.assertEqual(metrics["raw"]["unknown_availability_recommendation_rate"], 1 / 4)
+            self.assertEqual(metrics["known_unavailable_filtered"]["unknown_availability_recommendation_rate"], 1 / 3)
+            self.assertGreaterEqual(metrics["runtime_seconds_including_evaluation"], 0)
+            for ranking in ("raw", "known_unavailable_filtered"):
+                self.assertGreaterEqual(metrics[ranking]["ndcg@6"], 0)
+                self.assertLessEqual(metrics[ranking]["ndcg@6"], 1)
         pop = np.load(self.outputs / "popularity" / "raw_recommendations.npy")
         np.testing.assert_array_equal(pop, [[20, 10, 30, 40, -1, -1]] * 2)
         summary = json.loads((self.outputs / "evaluation_summary.json").read_text())
         self.assertEqual(summary["parameters"], {"k": 6, "candidate_k": 8, "neighbors": 2, "threads": 1})
         self.assertEqual(summary["users_evaluated"], 2)
-        self.assertIn("implicit", summary["environment"])
+        self.assertEqual(summary["split_cutoff_timestamp_ms"], 72)
+        self.assertEqual(summary["train_catalog_items"], 4)
+        self.assertEqual(summary["catalog_coverage_denominator"], 5)
+        for name in ("python", "numpy", "scipy", "implicit"):
+            self.assertTrue(summary["environment"][name])
 
     def test_f03_invalid_inputs_fail_without_success_metrics(self):
         result = self.run_cli("prepare_data.py", self.raw, "--train-fraction", 1, succeeds=False)

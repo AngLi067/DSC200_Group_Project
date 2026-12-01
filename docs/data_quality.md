@@ -1,6 +1,6 @@
 # Retailrocket data-quality integration
 
-The supplied ingestion, validation, and profiling designs have been adapted to the current Retailrocket pipeline. This implementation uses Python CSV processing and the existing NumPy dependency. It does not require DuckDB or Instacart tables.
+The audit validates Retailrocket CSVs and records their fingerprints and descriptive statistics. It uses Python CSV processing and the existing NumPy dependency.
 
 ## Run
 
@@ -33,7 +33,8 @@ Visitor/item IDs may be zero. Blank transaction IDs on views/carts and blank cat
 
 Headers may be reordered and may have a UTF-8 BOM. Empty physical lines are ignored as non-records. Malformed or invalid data records are never silently accepted: the audit fails, records diagnostic counts, and leaves source bytes unchanged. Statistics in a failed report describe only rows passing field/type checks; do not use them as a complete valid-dataset summary. A structural CSV error stops parsing that file, so its parsed-record count may be partial. Physical line counts are explicitly distinguished from CSV record counts.
 
-## 
+## Report format
+
 One `audit_report.json` is the authoritative report. It has a unique run ID and transitions from `running` to `passed` or `failed`. Starting a new audit replaces the previous status before work begins. A failed rerun therefore does not retain an earlier success marker. An interruption can leave `running`, which must not be treated as success. Use a separate output directory for each concurrently running audit.
 
 The report contains input hashes and sizes, parsed-record counts, validation results, at most five examples per check, a raw-data profile, and measured stage times. Writes replace a complete JSON document atomically. If saving an error report itself fails, the original exception is preserved. Reports must be written outside the raw source directory.
@@ -44,4 +45,6 @@ The source signature (device, inode, byte size and modification time) is checked
 
 The raw profile covers all valid input events. Events-per-visitor includes repeated events and differs from distinct training interactions per visitor. Any-time availability-history coverage can include records after the training cutoff; it is descriptive only and is not used to rank or filter recommendations. The existing preparation metadata continues to provide cutoff-aligned coverage.
 
-Rows are scanned sequentially, but memory use is not constant: the profile retains per-visitor counters and item sets, and conflicting availability detection stores compact numeric history arrays. No global process-memory cap is claimed. Stage times describe one audit at one input size; they are not a scalability benchmark. Cross-machine installation and multiple-size performance experiments remain separate verification tasks.
+Rows are scanned sequentially, but memory use is not constant: the profile retains per-visitor counters and item sets, and conflicting availability detection stores compact numeric history arrays. No global process-memory cap is claimed. Stage times describe one audit at one input size; they are not a scalability benchmark. Cross-machine installation remains a separate verification task. The [scaling experiment](performance.md#scaling-experiment) measures audit, preparation and recommendation at multiple visitor sample sizes.
+
+Preparation and recommendation have separate [runtime and memory budgets](performance.md), checked by `benchmark_pipeline.py`. Those budgets exclude this audit command; its memory use still depends on retained counters, sets and availability history.

@@ -6,3 +6,6 @@ __pycache__/
 # Downloaded data and experiment outputs
 data/
 outputs/
+
+# macOS folder metadata
+.DS_Store

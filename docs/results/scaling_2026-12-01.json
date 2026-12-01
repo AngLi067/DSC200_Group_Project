@@ -1,0 +1,650 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-12-01T23:28:17.325259+00:00",
+  "samples": [
+    {
+      "visitor_fraction_requested": 0.1,
+      "audit": {
+        "wall_seconds": 69.09762879100163,
+        "peak_rss_mib": 183.21875
+      },
+      "events": 273783,
+      "visitors": 140409,
+      "property_records": 20275902,
+      "audit_status": "passed",
+      "sample_input_sha256": {
+        "events.csv": "f5fe8558930ef7b368108e5047be0404ee96ca73cf17a9d658d2c2f4367960cd",
+        "item_properties_part1.csv": "30aad5aeca58b2dc27dcc73e1708565f5818e45adb3eb57401f91e87355b0b81",
+        "item_properties_part2.csv": "d5e7d1a91dc40f522aeb596b267e6c87d8aed689a7192d12369cfb165eb987e5",
+        "category_tree.csv": "94e865eb0a3d48cbbfe3b79079018dd92509315c88f5fd8d00d0b4b5af434f5b"
+      },
+      "prepare": {
+        "wall_seconds": 32.59718270797748,
+        "peak_rss_mib": 152.921875
+      },
+      "recommend": {
+        "wall_seconds": 1.3134765829890966,
+        "peak_rss_mib": 247.578125
+      },
+      "models": {
+        "popularity": {
+          "model": "popularity",
+          "k": 10,
+          "raw": {
+            "users_evaluated": 2415,
+            "recall@10": 0.005388628693820758,
+            "ndcg@10": 0.00391514030614881,
+            "catalog_items_recommended": 10,
+            "catalog_coverage": 0.00012044564890093345,
+            "recommendation_slots_filled": 24150,
+            "unavailable_recommendation_rate": 0.4,
+            "unknown_availability_recommendation_rate": 0.0
+          },
+          "known_unavailable_filtered": {
+            "users_evaluated": 2415,
+            "recall@10": 0.006716386474856347,
+            "ndcg@10": 0.0044486117662944375,
+            "catalog_items_recommended": 10,
+            "catalog_coverage": 0.00012044564890093345,
+            "recommendation_slots_filled": 24150,
+            "unavailable_recommendation_rate": 0.0,
+            "unknown_availability_recommendation_rate": 0.0
+          },
+          "filter_rule": "remove items whose latest availability state at the train cutoff is 0; retain unknown states",
+          "filtered_list_fallback": "training-item popularity fills remaining slots with available or unknown items; unfilled slots are -1",
+          "runtime_seconds_including_evaluation": 0.153
+        },
+        "item_based_cosine": {
+          "model": "item_based_cosine",
+          "k": 10,
+          "raw": {
+            "users_evaluated": 2415,
+            "recall@10": 0.14795388991041164,
+            "ndcg@10": 0.13621658625211697,
+            "catalog_items_recommended": 9695,
+            "catalog_coverage": 0.11677205660945499,
+            "recommendation_slots_filled": 24150,
+            "unavailable_recommendation_rate": 0.3938302277432712,
+            "unknown_availability_recommendation_rate": 0.045175983436853
+          },
+          "known_unavailable_filtered": {
+            "users_evaluated": 2415,
+            "recall@10": 0.07847247415570396,
+            "ndcg@10": 0.07332516858528214,
+            "catalog_items_recommended": 6059,
+            "catalog_coverage": 0.07297801866907558,
+            "recommendation_slots_filled": 24150,
+            "unavailable_recommendation_rate": 0.0,
+            "unknown_availability_recommendation_rate": 0.06546583850931677
+          },
+          "filter_rule": "remove items whose latest availability state at the train cutoff is 0; retain unknown states",
+          "filtered_list_fallback": "training-item popularity fills remaining slots with available or unknown items; unfilled slots are -1",
+          "runtime_seconds_including_evaluation": 0.569,
+          "candidate_fallback": "global popularity fills candidate slots when a user has too few item-neighbour results"
+        }
+      },
+      "evaluation_context": {
+        "split_cutoff_timestamp_ms": 1439939980893,
+        "users_evaluated": 2415,
+        "catalog_availability_coverage_at_cutoff": 0.8380849141824751,
+        "test_target_availability_coverage_at_cutoff": 0.8708434853231233,
+        "test_target_known_unavailable_rate_at_cutoff": 0.4856244504250047,
+        "unknown_items_remain_eligible": true,
+        "candidate_catalog_rule": "items with at least one training interaction; previously seen items remain eligible",
+        "train_catalog_items": 72026,
+        "target_rule": "all unique post-cutoff user-item pairs for users with history and targets, including future-only items",
+        "catalog_coverage_denominator": 83025,
+        "parameters": {
+          "k": 10,
+          "candidate_k": 100,
+          "neighbors": 50,
+          "threads": 4
+        },
+        "environment": {
+          "python": "3.13.2",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "implicit": "0.7.3"
+        }
+      },
+      "preparation": {
+        "dataset": "Retailrocket e-commerce dataset",
+        "n_events": 273783,
+        "event_counts": {
+          "view": 264616,
+          "addtocart": 6925,
+          "transaction": 2242
+        },
+        "n_users": 140409,
+        "n_items": 83025,
+        "train_catalog_items": 72026,
+        "train_fraction_requested": 0.8,
+        "train_events": 219026,
+        "test_events": 54757,
+        "cutoff_timestamp_ms": 1439939980893,
+        "train_interaction_pairs": 170513,
+        "users_with_train_history": 112619,
+        "users_with_at_least_2_train_interactions": 22928,
+        "users_with_at_least_5_train_interactions": 3144,
+        "train_interactions_per_user_with_history": {
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        },
+        "test_target_pairs": 43095,
+        "event_level_availability_asof_coverage": 0.8092540442613311,
+        "catalog_availability_asof_coverage_at_cutoff": 0.8380849141824751,
+        "test_target_availability_asof_coverage_at_cutoff": 0.8708434853231233,
+        "test_target_known_unavailable_rate_at_cutoff": 0.4856244504250047,
+        "availability_values": {
+          "0": "unavailable",
+          "1": "available",
+          "-1": "unknown"
+        },
+        "event_weights": {
+          "view": 1.0,
+          "addtocart": 3.0,
+          "transaction": 5.0
+        },
+        "availability_cutoff_rule": "latest available-property timestamp <= global chronological train cutoff",
+        "preparation_runtime_seconds": 31.917
+      }
+    },
+    {
+      "visitor_fraction_requested": 0.25,
+      "audit": {
+        "wall_seconds": 71.03725316701457,
+        "peak_rss_mib": 194.140625
+      },
+      "events": 698000,
+      "visitors": 351525,
+      "property_records": 20275902,
+      "audit_status": "passed",
+      "sample_input_sha256": {
+        "events.csv": "849763dbf2e779ae24bc87a2a16ea9a9fa508d021e7df5405f8a6f43850432b6",
+        "item_properties_part1.csv": "30aad5aeca58b2dc27dcc73e1708565f5818e45adb3eb57401f91e87355b0b81",
+        "item_properties_part2.csv": "d5e7d1a91dc40f522aeb596b267e6c87d8aed689a7192d12369cfb165eb987e5",
+        "category_tree.csv": "94e865eb0a3d48cbbfe3b79079018dd92509315c88f5fd8d00d0b4b5af434f5b"
+      },
+      "prepare": {
+        "wall_seconds": 34.14554183301516,
+        "peak_rss_mib": 176.5
+      },
+      "recommend": {
+        "wall_seconds": 2.4307505000615492,
+        "peak_rss_mib": 384.53125
+      },
+      "models": {
+        "popularity": {
+          "model": "popularity",
+          "k": 10,
+          "raw": {
+            "users_evaluated": 6135,
+            "recall@10": 0.0052562148462005345,
+            "ndcg@10": 0.0035122765194089862,
+            "catalog_items_recommended": 10,
+            "catalog_coverage": 7.505873345893161e-05,
+            "recommendation_slots_filled": 61350,
+            "unavailable_recommendation_rate": 0.4,
+            "unknown_availability_recommendation_rate": 0.0
+          },
+          "known_unavailable_filtered": {
+            "users_evaluated": 6135,
+            "recall@10": 0.005883242215281693,
+            "ndcg@10": 0.0038911755282494687,
+            "catalog_items_recommended": 10,
+            "catalog_coverage": 7.505873345893161e-05,
+            "recommendation_slots_filled": 61350,
+            "unavailable_recommendation_rate": 0.0,
+            "unknown_availability_recommendation_rate": 0.0
+          },
+          "filter_rule": "remove items whose latest availability state at the train cutoff is 0; retain unknown states",
+          "filtered_list_fallback": "training-item popularity fills remaining slots with available or unknown items; unfilled slots are -1",
+          "runtime_seconds_including_evaluation": 0.379
+        },
+        "item_based_cosine": {
+          "model": "item_based_cosine",
+          "k": 10,
+          "raw": {
+            "users_evaluated": 6135,
+            "recall@10": 0.15073803945122602,
+            "ndcg@10": 0.14083724554688107,
+            "catalog_items_recommended": 23009,
+            "catalog_coverage": 0.17270263981565576,
+            "recommendation_slots_filled": 61350,
+            "unavailable_recommendation_rate": 0.44177669111654444,
+            "unknown_availability_recommendation_rate": 0.054751426242868786
+          },
+          "known_unavailable_filtered": {
+            "users_evaluated": 6135,
+            "recall@10": 0.08233748218453182,
+            "ndcg@10": 0.07723181753145443,
+            "catalog_items_recommended": 13673,
+            "catalog_coverage": 0.1026278062583972,
+            "recommendation_slots_filled": 61350,
+            "unavailable_recommendation_rate": 0.0,
+            "unknown_availability_recommendation_rate": 0.07923390383048085
+          },
+          "filter_rule": "remove items whose latest availability state at the train cutoff is 0; retain unknown states",
+          "filtered_list_fallback": "training-item popularity fills remaining slots with available or unknown items; unfilled slots are -1",
+          "runtime_seconds_including_evaluation": 1.573,
+          "candidate_fallback": "global popularity fills candidate slots when a user has too few item-neighbour results"
+        }
+      },
+      "evaluation_context": {
+        "split_cutoff_timestamp_ms": 1439959180994,
+        "users_evaluated": 6135,
+        "catalog_availability_coverage_at_cutoff": 0.8168792079802445,
+        "test_target_availability_coverage_at_cutoff": 0.8689499890166215,
+        "test_target_known_unavailable_rate_at_cutoff": 0.47903895173692307,
+        "unknown_items_remain_eligible": true,
+        "candidate_catalog_rule": "items with at least one training interaction; previously seen items remain eligible",
+        "train_catalog_items": 117963,
+        "target_rule": "all unique post-cutoff user-item pairs for users with history and targets, including future-only items",
+        "catalog_coverage_denominator": 133229,
+        "parameters": {
+          "k": 10,
+          "candidate_k": 100,
+          "neighbors": 50,
+          "threads": 4
+        },
+        "environment": {
+          "python": "3.13.2",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "implicit": "0.7.3"
+        }
+      },
+      "preparation": {
+        "dataset": "Retailrocket e-commerce dataset",
+        "n_events": 698000,
+        "event_counts": {
+          "view": 673756,
+          "addtocart": 18077,
+          "transaction": 6167
+        },
+        "n_users": 351525,
+        "n_items": 133229,
+        "train_catalog_items": 117963,
+        "train_fraction_requested": 0.8,
+        "train_events": 558400,
+        "test_events": 139600,
+        "cutoff_timestamp_ms": 1439959180994,
+        "train_interaction_pairs": 432799,
+        "users_with_train_history": 283214,
+        "users_with_at_least_2_train_interactions": 57728,
+        "users_with_at_least_5_train_interactions": 7934,
+        "train_interactions_per_user_with_history": {
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        },
+        "test_target_pairs": 109256,
+        "event_level_availability_asof_coverage": 0.8112936962750716,
+        "catalog_availability_asof_coverage_at_cutoff": 0.8168792079802445,
+        "test_target_availability_asof_coverage_at_cutoff": 0.8689499890166215,
+        "test_target_known_unavailable_rate_at_cutoff": 0.47903895173692307,
+        "availability_values": {
+          "0": "unavailable",
+          "1": "available",
+          "-1": "unknown"
+        },
+        "event_weights": {
+          "view": 1.0,
+          "addtocart": 3.0,
+          "transaction": 5.0
+        },
+        "availability_cutoff_rule": "latest available-property timestamp <= global chronological train cutoff",
+        "preparation_runtime_seconds": 33.235
+      }
+    },
+    {
+      "visitor_fraction_requested": 0.5,
+      "audit": {
+        "wall_seconds": 73.36641812510788,
+        "peak_rss_mib": 236.25
+      },
+      "events": 1389345,
+      "visitors": 704271,
+      "property_records": 20275902,
+      "audit_status": "passed",
+      "sample_input_sha256": {
+        "events.csv": "49812e366c98e14eea47ee0b93e225e3c5c4220d6c6fe52956ec27852bb96408",
+        "item_properties_part1.csv": "30aad5aeca58b2dc27dcc73e1708565f5818e45adb3eb57401f91e87355b0b81",
+        "item_properties_part2.csv": "d5e7d1a91dc40f522aeb596b267e6c87d8aed689a7192d12369cfb165eb987e5",
+        "category_tree.csv": "94e865eb0a3d48cbbfe3b79079018dd92509315c88f5fd8d00d0b4b5af434f5b"
+      },
+      "prepare": {
+        "wall_seconds": 36.27350862498861,
+        "peak_rss_mib": 260.109375
+      },
+      "recommend": {
+        "wall_seconds": 4.152822416974232,
+        "peak_rss_mib": 515.421875
+      },
+      "models": {
+        "popularity": {
+          "model": "popularity",
+          "k": 10,
+          "raw": {
+            "users_evaluated": 12358,
+            "recall@10": 0.005455222975945811,
+            "ndcg@10": 0.0036256082523644234,
+            "catalog_items_recommended": 10,
+            "catalog_coverage": 5.538171849472489e-05,
+            "recommendation_slots_filled": 123580,
+            "unavailable_recommendation_rate": 0.4,
+            "unknown_availability_recommendation_rate": 0.0
+          },
+          "known_unavailable_filtered": {
+            "users_evaluated": 12358,
+            "recall@10": 0.006471480933842829,
+            "ndcg@10": 0.004178272741489488,
+            "catalog_items_recommended": 10,
+            "catalog_coverage": 5.538171849472489e-05,
+            "recommendation_slots_filled": 123580,
+            "unavailable_recommendation_rate": 0.0,
+            "unknown_availability_recommendation_rate": 0.0
+          },
+          "filter_rule": "remove items whose latest availability state at the train cutoff is 0; retain unknown states",
+          "filtered_list_fallback": "training-item popularity fills remaining slots with available or unknown items; unfilled slots are -1",
+          "runtime_seconds_including_evaluation": 0.787
+        },
+        "item_based_cosine": {
+          "model": "item_based_cosine",
+          "k": 10,
+          "raw": {
+            "users_evaluated": 12358,
+            "recall@10": 0.15165241957338257,
+            "ndcg@10": 0.14090870518519982,
+            "catalog_items_recommended": 40096,
+            "catalog_coverage": 0.22205853847644894,
+            "recommendation_slots_filled": 123580,
+            "unavailable_recommendation_rate": 0.4627771484058909,
+            "unknown_availability_recommendation_rate": 0.06190322058585532
+          },
+          "known_unavailable_filtered": {
+            "users_evaluated": 12358,
+            "recall@10": 0.08557744103052668,
+            "ndcg@10": 0.08068932995768653,
+            "catalog_items_recommended": 22238,
+            "catalog_coverage": 0.12315786558856921,
+            "recommendation_slots_filled": 123580,
+            "unavailable_recommendation_rate": 0.0,
+            "unknown_availability_recommendation_rate": 0.09933646221071371
+          },
+          "filter_rule": "remove items whose latest availability state at the train cutoff is 0; retain unknown states",
+          "filtered_list_fallback": "training-item popularity fills remaining slots with available or unknown items; unfilled slots are -1",
+          "runtime_seconds_including_evaluation": 2.774,
+          "candidate_fallback": "global popularity fills candidate slots when a user has too few item-neighbour results"
+        }
+      },
+      "evaluation_context": {
+        "split_cutoff_timestamp_ms": 1439919544378,
+        "users_evaluated": 12358,
+        "catalog_availability_coverage_at_cutoff": 0.7985766898346855,
+        "test_target_availability_coverage_at_cutoff": 0.8673316344439936,
+        "test_target_known_unavailable_rate_at_cutoff": 0.4852331320266797,
+        "unknown_items_remain_eligible": true,
+        "candidate_catalog_rule": "items with at least one training interaction; previously seen items remain eligible",
+        "train_catalog_items": 161823,
+        "target_rule": "all unique post-cutoff user-item pairs for users with history and targets, including future-only items",
+        "catalog_coverage_denominator": 180565,
+        "parameters": {
+          "k": 10,
+          "candidate_k": 100,
+          "neighbors": 50,
+          "threads": 4
+        },
+        "environment": {
+          "python": "3.13.2",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "implicit": "0.7.3"
+        }
+      },
+      "preparation": {
+        "dataset": "Retailrocket e-commerce dataset",
+        "n_events": 1389345,
+        "event_counts": {
+          "view": 1341848,
+          "addtocart": 35652,
+          "transaction": 11845
+        },
+        "n_users": 704271,
+        "n_items": 180565,
+        "train_catalog_items": 161823,
+        "train_fraction_requested": 0.8,
+        "train_events": 1111476,
+        "test_events": 277869,
+        "cutoff_timestamp_ms": 1439919544378,
+        "train_interaction_pairs": 862676,
+        "users_with_train_history": 563844,
+        "users_with_at_least_2_train_interactions": 114614,
+        "users_with_at_least_5_train_interactions": 15995,
+        "train_interactions_per_user_with_history": {
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        },
+        "test_target_pairs": 219359,
+        "event_level_availability_asof_coverage": 0.8096081246918512,
+        "catalog_availability_asof_coverage_at_cutoff": 0.7985766898346855,
+        "test_target_availability_asof_coverage_at_cutoff": 0.8673316344439936,
+        "test_target_known_unavailable_rate_at_cutoff": 0.4852331320266797,
+        "availability_values": {
+          "0": "unavailable",
+          "1": "available",
+          "-1": "unknown"
+        },
+        "event_weights": {
+          "view": 1.0,
+          "addtocart": 3.0,
+          "transaction": 5.0
+        },
+        "availability_cutoff_rule": "latest available-property timestamp <= global chronological train cutoff",
+        "preparation_runtime_seconds": 34.903
+      }
+    },
+    {
+      "visitor_fraction_requested": 1.0,
+      "audit": {
+        "wall_seconds": 78.17459229193628,
+        "peak_rss_mib": 293.765625
+      },
+      "events": 2756101,
+      "visitors": 1407580,
+      "property_records": 20275902,
+      "audit_status": "passed",
+      "sample_input_sha256": {
+        "events.csv": "3745aa83238b1e6d44d8fda209807899f420084398f94ddf745f3cbcfecbf9e7",
+        "item_properties_part1.csv": "30aad5aeca58b2dc27dcc73e1708565f5818e45adb3eb57401f91e87355b0b81",
+        "item_properties_part2.csv": "d5e7d1a91dc40f522aeb596b267e6c87d8aed689a7192d12369cfb165eb987e5",
+        "category_tree.csv": "94e865eb0a3d48cbbfe3b79079018dd92509315c88f5fd8d00d0b4b5af434f5b"
+      },
+      "prepare": {
+        "wall_seconds": 39.78757429099642,
+        "peak_rss_mib": 391.703125
+      },
+      "recommend": {
+        "wall_seconds": 7.299757916945964,
+        "peak_rss_mib": 621.984375
+      },
+      "models": {
+        "popularity": {
+          "model": "popularity",
+          "k": 10,
+          "raw": {
+            "users_evaluated": 24735,
+            "recall@10": 0.0048533329706330975,
+            "ndcg@10": 0.00330069614488308,
+            "catalog_items_recommended": 10,
+            "catalog_coverage": 4.25421486337589e-05,
+            "recommendation_slots_filled": 247350,
+            "unavailable_recommendation_rate": 0.5,
+            "unknown_availability_recommendation_rate": 0.0
+          },
+          "known_unavailable_filtered": {
+            "users_evaluated": 24735,
+            "recall@10": 0.0063647120948305816,
+            "ndcg@10": 0.003966832030677162,
+            "catalog_items_recommended": 10,
+            "catalog_coverage": 4.25421486337589e-05,
+            "recommendation_slots_filled": 247350,
+            "unavailable_recommendation_rate": 0.0,
+            "unknown_availability_recommendation_rate": 0.0
+          },
+          "filter_rule": "remove items whose latest availability state at the train cutoff is 0; retain unknown states",
+          "filtered_list_fallback": "training-item popularity fills remaining slots with available or unknown items; unfilled slots are -1",
+          "runtime_seconds_including_evaluation": 1.539
+        },
+        "item_based_cosine": {
+          "model": "item_based_cosine",
+          "k": 10,
+          "raw": {
+            "users_evaluated": 24735,
+            "recall@10": 0.1501023585748851,
+            "ndcg@10": 0.13968201113026443,
+            "catalog_items_recommended": 65343,
+            "catalog_coverage": 0.27798316181757077,
+            "recommendation_slots_filled": 247350,
+            "unavailable_recommendation_rate": 0.47749343036183545,
+            "unknown_availability_recommendation_rate": 0.07915100060642814
+          },
+          "known_unavailable_filtered": {
+            "users_evaluated": 24735,
+            "recall@10": 0.08368765532954067,
+            "ndcg@10": 0.07907172208726466,
+            "catalog_items_recommended": 33290,
+            "catalog_coverage": 0.14162281280178338,
+            "recommendation_slots_filled": 247350,
+            "unavailable_recommendation_rate": 0.0,
+            "unknown_availability_recommendation_rate": 0.1393167576308874
+          },
+          "filter_rule": "remove items whose latest availability state at the train cutoff is 0; retain unknown states",
+          "filtered_list_fallback": "training-item popularity fills remaining slots with available or unknown items; unfilled slots are -1",
+          "runtime_seconds_including_evaluation": 5.224,
+          "candidate_fallback": "global popularity fills candidate slots when a user has too few item-neighbour results"
+        }
+      },
+      "evaluation_context": {
+        "split_cutoff_timestamp_ms": 1439871811966,
+        "users_evaluated": 24735,
+        "catalog_availability_coverage_at_cutoff": 0.7767600750443502,
+        "test_target_availability_coverage_at_cutoff": 0.8644002419345636,
+        "test_target_known_unavailable_rate_at_cutoff": 0.4894857468763532,
+        "unknown_items_remain_eligible": true,
+        "candidate_catalog_rule": "items with at least one training interaction; previously seen items remain eligible",
+        "train_catalog_items": 212916,
+        "target_rule": "all unique post-cutoff user-item pairs for users with history and targets, including future-only items",
+        "catalog_coverage_denominator": 235061,
+        "parameters": {
+          "k": 10,
+          "candidate_k": 100,
+          "neighbors": 50,
+          "threads": 4
+        },
+        "environment": {
+          "python": "3.13.2",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "implicit": "0.7.3"
+        }
+      },
+      "preparation": {
+        "dataset": "Retailrocket e-commerce dataset",
+        "n_events": 2756101,
+        "event_counts": {
+          "view": 2664312,
+          "addtocart": 69332,
+          "transaction": 22457
+        },
+        "n_users": 1407580,
+        "n_items": 235061,
+        "train_catalog_items": 212916,
+        "train_fraction_requested": 0.8,
+        "train_events": 2204881,
+        "test_events": 551220,
+        "cutoff_timestamp_ms": 1439871811966,
+        "train_interaction_pairs": 1713175,
+        "users_with_train_history": 1123767,
+        "users_with_at_least_2_train_interactions": 228093,
+        "users_with_at_least_5_train_interactions": 31880,
+        "train_interactions_per_user_with_history": {
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        },
+        "test_target_pairs": 438135,
+        "event_level_availability_asof_coverage": 0.8070517009354882,
+        "catalog_availability_asof_coverage_at_cutoff": 0.7767600750443502,
+        "test_target_availability_asof_coverage_at_cutoff": 0.8644002419345636,
+        "test_target_known_unavailable_rate_at_cutoff": 0.4894857468763532,
+        "availability_values": {
+          "0": "unavailable",
+          "1": "available",
+          "-1": "unknown"
+        },
+        "event_weights": {
+          "view": 1.0,
+          "addtocart": 3.0,
+          "transaction": 5.0
+        },
+        "availability_cutoff_rule": "latest available-property timestamp <= global chronological train cutoff",
+        "preparation_runtime_seconds": 37.47
+      }
+    }
+  ],
+  "raw_sha256": {
+    "category_tree.csv": "94e865eb0a3d48cbbfe3b79079018dd92509315c88f5fd8d00d0b4b5af434f5b",
+    "events.csv": "3745aa83238b1e6d44d8fda209807899f420084398f94ddf745f3cbcfecbf9e7",
+    "item_properties_part1.csv": "30aad5aeca58b2dc27dcc73e1708565f5818e45adb3eb57401f91e87355b0b81",
+    "item_properties_part2.csv": "d5e7d1a91dc40f522aeb596b267e6c87d8aed689a7192d12369cfb165eb987e5"
+  },
+  "source_sha256": {
+    "benchmark_scaling.py": "8d8453d31fa35d60009186e25cf30ff6d6dd66138a71a3213df17d41312d03ca",
+    "benchmark_pipeline.py": "63c47b3ff0fc0785fd23335f16d71d2342d940febbccf8a9bcbe7cf7f95a033e",
+    "audit_data.py": "049c68a566f5b8d6b5d9b69cfb9f22080df8291883d54909bf3cc1fca1f429de",
+    "prepare_data.py": "389be136e198c9d739d086266642687912433d2a51ab60d2fab3ae671e4911d3",
+    "recommendation_models.py": "538cb690acffeb384c3269aae4466742d8afb003a6f7a89de99f9f0803f6ddbc",
+    "requirements-lock.txt": "2fcb1e29b45d430da13f06177f38808ee746b6cb0befd397a2437f67c93ece91",
+    "retailrocket_tools/__init__.py": "7d172a0bb73ef816545734b5c9f3a6d474e00d3b280f2e831ff7c8a3204a4008",
+    "retailrocket_tools/contracts.py": "ce17ea889d1452ed615feaadf9179b05af2d4c330b66e8373fc362383b2b4c6f",
+    "retailrocket_tools/io.py": "8c8bbf995fadd7bc21bb65adfb2addd2a3c66d4a25ba2e1125b91e6106da4ad9",
+    "retailrocket_tools/profiling.py": "167a2abe99e1f66eb8b80aa5dba75d070649c66875964f7cc218059f5b6f1855",
+    "retailrocket_tools/validation.py": "20ea8f292c75144468b9df20f48177736f61b49773bd0d45bbbba44ee5d9b38f"
+  },
+  "environment": {
+    "platform": "macOS-14.0-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "logical_cpus": 8,
+    "python": "3.13.2",
+    "libraries": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "implicit": "0.7.3"
+    }
+  },
+  "protocol": {
+    "visitor_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "seed": 42,
+    "sampling": "BLAKE2b-64 of '42:<visitorid>' modulo 10000; nested thresholds, full user histories",
+    "property_files": "Entire property tables and category tree retained at every size",
+    "repetitions_per_size": 1,
+    "cache": "Unflushed; no discarded warm-up; ascending sample order",
+    "train_fraction": 0.8,
+    "k": 10,
+    "candidate_k": 100,
+    "neighbors": 50,
+    "model_threads": 4,
+    "measurement": "Fresh process per stage; full-command wall time and lifetime peak RSS",
+    "exclusions": "Dataset acquisition, subset creation and controller memory",
+    "budget_evidence": "Separate three-repeat full-data benchmark_pipeline.py run"
+  },
+  "finished_at_utc": "2026-12-01T23:35:59.624228+00:00"
+}

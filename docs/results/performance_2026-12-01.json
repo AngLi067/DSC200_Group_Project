@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "started_at_utc": "2026-12-01T23:12:04.006417+00:00",
+  "budgets": {
+    "prepare": {
+      "median_seconds": 60.0,
+      "max_peak_rss_mib": 2048.0
+    },
+    "recommend": {
+      "median_seconds": 15.0,
+      "max_peak_rss_mib": 1024.0
+    }
+  },
+  "runs": [
+    {
+      "prepare": {
+        "wall_seconds": 40.28979349997826,
+        "peak_rss_mib": 402.34375
+      },
+      "recommend": {
+        "wall_seconds": 7.433201708947308,
+        "peak_rss_mib": 624.109375
+      }
+    },
+    {
+      "prepare": {
+        "wall_seconds": 40.48390366707463,
+        "peak_rss_mib": 386.53125
+      },
+      "recommend": {
+        "wall_seconds": 7.263002792024054,
+        "peak_rss_mib": 627.625
+      }
+    },
+    {
+      "prepare": {
+        "wall_seconds": 40.26583429099992,
+        "peak_rss_mib": 397.640625
+      },
+      "recommend": {
+        "wall_seconds": 7.253455291967839,
+        "peak_rss_mib": 613.171875
+      }
+    }
+  ],
+  "raw_sha256": {
+    "category_tree.csv": "94e865eb0a3d48cbbfe3b79079018dd92509315c88f5fd8d00d0b4b5af434f5b",
+    "events.csv": "3745aa83238b1e6d44d8fda209807899f420084398f94ddf745f3cbcfecbf9e7",
+    "item_properties_part1.csv": "30aad5aeca58b2dc27dcc73e1708565f5818e45adb3eb57401f91e87355b0b81",
+    "item_properties_part2.csv": "d5e7d1a91dc40f522aeb596b267e6c87d8aed689a7192d12369cfb165eb987e5"
+  },
+  "source_sha256": {
+    "prepare_data.py": "389be136e198c9d739d086266642687912433d2a51ab60d2fab3ae671e4911d3",
+    "recommendation_models.py": "538cb690acffeb384c3269aae4466742d8afb003a6f7a89de99f9f0803f6ddbc",
+    "benchmark_pipeline.py": "63c47b3ff0fc0785fd23335f16d71d2342d940febbccf8a9bcbe7cf7f95a033e",
+    "requirements-lock.txt": "2fcb1e29b45d430da13f06177f38808ee746b6cb0befd397a2437f67c93ece91",
+    "retailrocket_tools/__init__.py": "7d172a0bb73ef816545734b5c9f3a6d474e00d3b280f2e831ff7c8a3204a4008",
+    "retailrocket_tools/contracts.py": "ce17ea889d1452ed615feaadf9179b05af2d4c330b66e8373fc362383b2b4c6f",
+    "retailrocket_tools/io.py": "8c8bbf995fadd7bc21bb65adfb2addd2a3c66d4a25ba2e1125b91e6106da4ad9",
+    "retailrocket_tools/profiling.py": "167a2abe99e1f66eb8b80aa5dba75d070649c66875964f7cc218059f5b6f1855",
+    "retailrocket_tools/validation.py": "20ea8f292c75144468b9df20f48177736f61b49773bd0d45bbbba44ee5d9b38f"
+  },
+  "environment": {
+    "platform": "macOS-14.0-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "logical_cpus": 8,
+    "python": "3.13.2",
+    "libraries": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "implicit": "0.7.3"
+    },
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null
+    }
+  },
+  "protocol": {
+    "repetitions": 3,
+    "train_fraction": 0.8,
+    "k": 10,
+    "candidate_k": 100,
+    "neighbors": 50,
+    "model_threads": 4,
+    "batch_size": 2048,
+    "wall_time": "Entire child process including imports, input reads and output writes",
+    "memory": "Per-stage process lifetime peak RSS, including native allocations; not process-tree RSS",
+    "cache": "No cache flush; input hashing precedes measurements; no discarded warm-up",
+    "exclusions": "Download, audit, input hashing, benchmark controller and temporary-file cleanup"
+  },
+  "summary": {
+    "prepare": {
+      "median_seconds": 40.28979349997826,
+      "max_peak_rss_mib": 402.34375,
+      "runtime_passed": true,
+      "memory_passed": true
+    },
+    "recommend": {
+      "median_seconds": 7.263002792024054,
+      "max_peak_rss_mib": 627.625,
+      "runtime_passed": true,
+      "memory_passed": true
+    }
+  },
+  "finished_at_utc": "2026-12-01T23:14:31.586505+00:00"
+}
